@@ -1,0 +1,81 @@
+#! /mingw64/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\msys64\mingw64\lib\ivl\system.vpi";
+:vpi_module "C:\msys64\mingw64\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\msys64\mingw64\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\msys64\mingw64\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\msys64\mingw64\lib\ivl\va_math.vpi";
+S_00000175e1df6780 .scope module, "led" "led" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "sys_clk";
+    .port_info 1 /INPUT 1 "sys_rst_n";
+    .port_info 2 /OUTPUT 6 "led";
+v00000175e1d0e870_0 .var "counter", 23 0;
+v00000175e1d0ef00_0 .var "led", 5 0;
+o00000175e1e2b038 .functor BUFZ 1, c4<z>; HiZ drive
+v00000175e1df6910_0 .net "sys_clk", 0 0, o00000175e1e2b038;  0 drivers
+o00000175e1e2b068 .functor BUFZ 1, c4<z>; HiZ drive
+v00000175e1df69b0_0 .net "sys_rst_n", 0 0, o00000175e1e2b068;  0 drivers
+E_00000175e1d0c100/0 .event negedge, v00000175e1df69b0_0;
+E_00000175e1d0c100/1 .event posedge, v00000175e1df6910_0;
+E_00000175e1d0c100 .event/or E_00000175e1d0c100/0, E_00000175e1d0c100/1;
+    .scope S_00000175e1df6780;
+T_0 ;
+    %wait E_00000175e1d0c100;
+    %load/vec4 v00000175e1df69b0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 0, 0, 24;
+    %assign/vec4 v00000175e1d0e870_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v00000175e1d0e870_0;
+    %cmpi/u 13499999, 0, 24;
+    %jmp/0xz  T_0.2, 5;
+    %load/vec4 v00000175e1d0e870_0;
+    %addi 1, 0, 24;
+    %assign/vec4 v00000175e1d0e870_0, 0;
+    %jmp T_0.3;
+T_0.2 ;
+    %pushi/vec4 0, 0, 24;
+    %assign/vec4 v00000175e1d0e870_0, 0;
+T_0.3 ;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_00000175e1df6780;
+T_1 ;
+    %wait E_00000175e1d0c100;
+    %load/vec4 v00000175e1df69b0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 62, 0, 6;
+    %assign/vec4 v00000175e1d0ef00_0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %load/vec4 v00000175e1d0e870_0;
+    %cmpi/e 13499999, 0, 24;
+    %jmp/0xz  T_1.2, 4;
+    %load/vec4 v00000175e1d0ef00_0;
+    %parti/s 5, 0, 2;
+    %load/vec4 v00000175e1d0ef00_0;
+    %parti/s 1, 5, 4;
+    %concat/vec4; draw_concat_vec4
+    %assign/vec4 v00000175e1d0ef00_0, 0;
+    %jmp T_1.3;
+T_1.2 ;
+    %load/vec4 v00000175e1d0ef00_0;
+    %assign/vec4 v00000175e1d0ef00_0, 0;
+T_1.3 ;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "main.v";
